@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://drivermind.onrender.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DriverMind: драйверы и BIOS по модели</title>
+<meta name="description" content="Официальные драйверы и BIOS для ноутбука, видеокарты и процессора.">
+<meta name="theme-color" content="#0a0c10">
+<style>
+:root{--ink:#0a0c10;--panel:#12151c;--line:#262b36;--paper:#f2efe9;--muted:#8d95a5;--acc:#ff7a1a;--cool:#8fb0ff;--ok:#4ade9a;--bad:#ff6b5e}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--paper);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+#track{height:760vh}
+.stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 70% 30%,#151a24,var(--ink) 70%)}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.pcb{fill:#10151d;stroke:#2a3140;stroke-width:2}
+.tr{fill:none;stroke:#2c3444;stroke-width:3;stroke-linecap:round}
+.fl{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 190;opacity:.0;animation:flow 3.2s linear infinite;transition:opacity .6s}
+.fl.on{opacity:.95}
+@keyframes flow{to{stroke-dashoffset:-408}}
+.cp{fill:#171c26;stroke:#343c4d;stroke-width:2;transition:stroke .5s,fill .5s}
+.cp.on{stroke:var(--acc);fill:#1d1a18}
+.lb{fill:var(--muted);font:600 15px system-ui;letter-spacing:.14em;transition:fill .5s}
+.lb.on{fill:var(--acc)}
+.pin{stroke:#394256;stroke-width:3}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 16px;border-radius:999px;background:rgba(18,21,28,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);max-width:calc(100vw - 20px)}
+nav b{letter-spacing:.04em;margin-right:8px}
+nav button{white-space:nowrap;border:0;background:transparent;padding:7px 11px;border-radius:999px;color:var(--muted);font-size:14px;transition:color .2s,background .2s}
+nav button:hover,nav button.on{color:var(--paper);background:#222834}
+nav .cta{background:var(--acc);color:#140a02;font-weight:700}
+nav .cta:hover{background:#ff9140;color:#140a02}
+@media (max-width:640px){nav button.h{display:none}nav{padding-left:12px}}
+.step{position:fixed;left:clamp(18px,6vw,90px);bottom:clamp(40px,12vh,120px);width:min(520px,calc(100vw - 36px));z-index:3;pointer-events:none;opacity:0;will-change:opacity,transform}
+.step .n{color:var(--acc);font:600 13px system-ui;letter-spacing:.2em}
+.step h2{font-size:clamp(34px,6.4vw,76px);line-height:1;letter-spacing:-.035em;margin:10px 0 14px;font-weight:750}
+.step p{color:#b7beca;font-size:clamp(15px,1.8vw,18px);margin:0 0 16px;max-width:460px}
+.stat{display:flex;gap:26px}
+.stat div{border-left:2px solid var(--acc);padding-left:12px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+.hero h2{font-size:clamp(40px,8.6vw,104px)}
+.hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s}
+.bar{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:6;width:0}
+#tool{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:70px 14px 14px;opacity:0;pointer-events:none;overflow:auto;transition:opacity .3s}
+#tool.on{opacity:1;pointer-events:auto}
+.card{width:min(760px,100%);margin:auto;padding:22px;border-radius:22px;background:rgba(14,17,23,.9);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card h3{font-size:clamp(26px,4.4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:0 0 6px}
+.card .sub{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);transition:.2s}
+.tab:hover{color:var(--paper);border-color:#3a4254}
+.tab[aria-selected=true]{background:var(--paper);color:#0a0c10;border-color:var(--paper)}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;min-height:50px;padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:#0b0e14;font-size:17px;outline:none;transition:.2s}
+input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+.go{min-width:110px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:#140a02;font-weight:750;transition:.2s}
+.go:hover{background:#ff9140}.go[disabled]{opacity:.6;cursor:wait}
+.hn{color:var(--muted);font-size:14px;margin:9px 2px 0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#b7beca;font-size:13.5px;transition:.2s}
+.chip:hover{border-color:var(--acc);color:var(--paper)}
+.res{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.rt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rt button{padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:13px;color:var(--muted)}
+.rt button:hover{color:var(--paper);border-color:#3a4254}
+#status{color:var(--muted)}#status.err{color:#ff8a7a}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65;max-height:42vh;overflow:auto}
+#out a{color:var(--acc);text-underline-offset:3px}
+.vars{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.vars button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e14}
+.vars button:hover{border-color:var(--acc)}
+.ft{margin-top:14px;color:var(--muted);font-size:12.5px}.ft a{color:var(--cool)}
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);opacity:0;padding:9px 15px;border-radius:10px;background:#1c212b;border:1px solid var(--line);transition:.25s;pointer-events:none;z-index:9}.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fan ellipse{fill:#38425a}.fan+circle{fill:#2a3140}
+.m-gpu .fan ellipse{fill:var(--cool)}
+.busy .fl{opacity:.95}
+.done .cp.on{stroke:var(--ok)}.done .lb.on{fill:var(--ok)}.err .cp.on{stroke:var(--bad)}.err .lb.on{fill:var(--bad)}
+.m-bios .led{animation:blink 1.1s steps(2) infinite}.m-bios.busy .led{animation-duration:.18s}
+.m-bios.busy #wr{animation:wr 1s linear infinite}
+@keyframes blink{50%{fill:var(--acc)}}@keyframes wr{from{width:0}to{width:156px}}
+#tmp{transition:fill .4s}
+@media (min-width:900px){#tool{justify-content:flex-start;padding-left:clamp(20px,6vw,90px)}.card{margin:auto 0;width:min(560px,100%)}}
+@media (prefers-reduced-motion:reduce){.fl,.led,#wr{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="track"></div>
+<div class="bar" id="bar"></div>
+<nav id="nav"><b>DriverMind</b></nav>
+<div class="stage">
+<svg id="world" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs><pattern id="pins" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 0v14" class="pin"/></pattern><radialGradient id="hg"><stop offset="0" stop-color="#ff4b1a" stop-opacity="1"/><stop offset="1" stop-color="#ff4b1a" stop-opacity="0"/></radialGradient></defs>
+ <g id="cam">
+  <rect class="pcb" x="60" y="40" width="1480" height="920" rx="36"/>
+  <g class="tr"><path d="M520 300H700V480M800 300H1080M1080 300V230H1300M520 560H300V760H470M700 640V820H1010M1180 560H1340V760M1180 440H1400"/></g>
+  <g fill="none"><path id="f1" class="fl" d="M700 480V300H520"/><path id="f2" class="fl" d="M1010 640H700V820H470"/><path id="f3" class="fl" d="M1180 440H1400"/><path id="f4" class="fl" d="M1180 560H1340V760"/><path id="f5" class="fl" d="M1080 300H1300"/></g>
+  <g id="cpu"><rect id="gl" x="470" y="210" width="420" height="420" fill="url(#hg)" opacity="0"/><rect class="cp" x="560" y="300" width="240" height="240" rx="14"/><rect x="560" y="300" width="240" height="240" rx="14" fill="url(#pins)" opacity=".5"/><rect id="die" class="cp" x="610" y="350" width="140" height="140" rx="8"/><text class="lb" x="640" y="418">CPU</text><text id="tmp" x="636" y="458" font-size="24" font-weight="700" fill="#8d95a5" font-family="system-ui">38°C</text></g>
+  <g id="gpu"><rect class="cp" x="360" y="620" width="680" height="200" rx="16"/><circle class="cp" cx="560" cy="720" r="68"/><circle class="cp" cx="840" cy="720" r="68"/><g id="fans"></g><text class="lb" x="384" y="654">GPU</text></g>
+  <g id="ram"><rect class="cp" x="880" y="240" width="260" height="34" rx="6"/><rect class="cp" x="880" y="290" width="260" height="34" rx="6"/><text class="lb" x="1160" y="272">RAM</text></g>
+  <g id="ssd"><rect class="cp" x="1180" y="380" width="260" height="90" rx="10"/><rect class="cp" x="1200" y="396" width="60" height="58" rx="5"/><text class="lb" x="1284" y="432">SSD</text></g>
+  <g id="wifi"><rect class="cp" x="1180" y="520" width="160" height="90" rx="10"/><text class="lb" x="1200" y="572">WI-FI</text></g>
+  <g id="bios"><rect class="cp" x="1240" y="740" width="200" height="110" rx="10"/><path d="M1240 770h-14M1240 800h-14M1240 830h-14" class="pin"/><circle class="led" cx="1262" cy="762" r="6" fill="#343c4d"/><rect id="wr" x="1262" y="826" width="0" height="5" rx="2" fill="#ff7a1a"/><text class="lb" x="1290" y="803">BIOS</text></g>
+ </g>
+</svg>
+</div>
+
+<section class="step hero" data-c="0"><div class="n">DRIVERMIND</div><h2>У каждого железа свой драйвер.</h2><p>Ноутбук, видеокарта, процессор или BIOS. Найдём официальный файл за пару секунд, без поиска и без мусора.</p></section>
+<section class="step" data-c="1"><div class="n">01 · ПРОЦЕССОР</div><h2>Чипсет, графика, накопители.</h2><p>Для Intel с 9 по 14 поколение и для AMD Ryzen ссылки ведут сразу на файл драйвера.</p><div class="stat"><div><b>9–14</b><span>поколения Intel</span></div><div><b>1 клик</b><span>до файла</span></div></div></section>
+<section class="step" data-c="2"><div class="n">02 · ВИДЕОКАРТА</div><h2>Свежая версия по названию.</h2><p>NVIDIA, AMD и Intel Arc. Версия и дата берутся прямо с официальных страниц.</p><div class="stat"><div><b>WHQL</b><span>только проверенные</span></div><div><b>RTX · RX · Arc</b><span>всё поколение</span></div></div></section>
+<section class="step" data-c="3"><div class="n">03 · ПАМЯТЬ И СЕТЬ</div><h2>Wi-Fi, Bluetooth, диски.</h2><p>Драйверы связи и накопителей, которые Windows чаще всего ставит неправильно.</p></section>
+<section class="step" data-c="4"><div class="n">04 · BIOS</div><h2>Прошивка без риска.</h2><p>Страница модели на сайте производителя и правило безопасности: не ставь самую свежую версию сразу.</p></section>
+<div class="hint" id="hint">Листай вниз</div>
+
+<div id="tool"><div class="card">
+ <h3>Найди свой драйвер</h3><p class="sub">Выбери, что ищем, и введи модель.</p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <form class="row" id="f" autocomplete="off"><input type="text" id="q" maxlength="120" aria-label="Название модели" enterkeyhint="search"><button class="go" id="go" type="submit">Найти</button></form>
+ <div class="hn" id="hn"></div><div class="chips" id="ex"></div>
+ <div class="res" id="res" hidden><div class="rt" id="rt" hidden><button type="button" id="copy">Копировать</button><button type="button" id="share">Ссылка</button><button type="button" id="clear">Очистить</button></div>
+  <div id="status"></div><div id="out"></div><div class="vars" id="vars"></div></div>
+ <div class="ft">Первый запрос после простоя может идти до минуты: сервис бесплатный и «просыпается». Перед обновлением BIOS читай примечания к версии.<span id="bot" hidden> · <a id="botlink" href="#" rel="noopener">Telegram-бот</a></span></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var API = "https://drivermind.onrender.com";
+// будим сервис, пока человек читает страницу: к моменту поиска он уже проснулся
+fetch(API + "/health", {mode: "no-cors", cache: "no-store"}).catch(function () {});
+var KINDS = {
+  laptop: {label: "Ноутбук", ph: "Например: ASUS ROG Strix G16 G614JV", hint: "Бренд и полный индекс модели.", ex: ["Lenovo Legion 5 15ARH7H", "HP Pavilion 15-eg2000", "Acer Nitro 5 AN515-58"]},
+  gpu: {label: "Видеокарта", ph: "Например: RTX 4060 или Radeon RX 7600", hint: "NVIDIA, AMD или Intel Arc.", ex: ["RTX 4060", "RTX 3060 Ti", "Radeon RX 7600", "Intel Arc A750"]},
+  cpu: {label: "Процессор", ph: "Например: Core i7-13650HX или Ryzen 7 7840HS", hint: "Чипсет, графика, накопители и всё от производителя процессора.", ex: ["Core i7-13650HX", "Core i5-9300H", "Ryzen 7 7840HS", "Core Ultra 7 155H"]},
+  bios: {label: "BIOS", ph: "Например: ASUS ROG Strix G16 G614JV", hint: "Модель ноутбука или платы вместе с брендом.", ex: ["ASUS ROG Strix G16 G614JV", "Lenovo Legion 5 15ARH7H"]}
+};
+var kind = "laptop", busy = false, lastText = "";
+var $ = function (id) { return document.getElementById(id); };
+function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 1700); }
+function linkify(text) {
+  var parts = [], re = /https?:\/\/[^\s<>"']+/g, last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    var url = m[0], tail = "";
+    while (/[.,;:!?)\]]$/.test(url)) { tail = url.slice(-1) + tail; url = url.slice(0, -1); }
+    if (m.index > last) parts.push({t: text.slice(last, m.index)});
+    parts.push({t: url, u: url});
+    if (tail) parts.push({t: tail});
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({t: text.slice(last)});
+  return parts;
+}
+function show(text) {
+  var out = $("out"); out.textContent = "";
+  linkify(text).forEach(function (p) {
+    if (p.u) { var a = document.createElement("a"); a.href = p.u; a.textContent = p.t; a.target = "_blank"; a.rel = "noopener noreferrer"; out.appendChild(a); }
+    else { out.appendChild(document.createTextNode(p.t)); }
+  });
+}
+function setKind(k) {
+  kind = k; scene = -1; var cfg = KINDS[k];
+  Array.prototype.forEach.call($("tabs").children, function (b) { b.setAttribute("aria-selected", b.dataset.k === k ? "true" : "false"); });
+  $("q").placeholder = cfg.ph; $("hn").textContent = cfg.hint;
+  var ex = $("ex"); ex.textContent = "";
+  cfg.ex.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = e; b.onclick = function () { $("q").value = e; $("q").focus(); }; ex.appendChild(b); });
+}
+function run(query, picked) {
+  if (busy) return;
+  query = (query || "").trim();
+  if (query.length < 3) { $("q").focus(); toast("Напиши модель точнее"); return; }
+  busy = true; applyMode(); $("go").disabled = true; $("res").hidden = false; $("rt").hidden = true; $("vars").textContent = ""; $("out").textContent = "";
+  $("status").className = ""; $("status").textContent = "Сканирую официальные сайты, подожди до минуты…";
+  var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 115000);
+  fetch(API + "/api/search", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({kind: kind, query: query, picked: !!picked}), signal: ctl.signal})
+    .then(function (r) { return r.json().catch(function () { return {ok: false, text: "Сервер ответил неожиданно. Попробуй ещё раз."}; }); })
+    .then(function (d) {
+      $("status").textContent = ""; setState(d.ok ? "done" : "err");
+      if (!d.ok) { $("status").className = "err"; $("status").textContent = d.text || "Не получилось. Попробуй ещё раз."; }
+      if (d.ok && d.text) { show(d.text); lastText = d.text; $("rt").hidden = false; }
+      (d.variants || []).forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.textContent = v; b.onclick = function () { $("q").value = v; run(v, true); }; $("vars").appendChild(b); });
+    })
+    .catch(function () { setState("err"); $("status").className = "err"; $("status").textContent = "Не дождался ответа. Сервис мог просыпаться, повтори запрос."; })
+    .then(function () { clearTimeout(timer); busy = false; applyMode(); $("go").disabled = false; });
+}
+Object.keys(KINDS).forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.dataset.k = k; b.setAttribute("role", "tab"); b.textContent = KINDS[k].label; b.onclick = function () { setKind(k); }; $("tabs").appendChild(b); });
+$("f").addEventListener("submit", function (e) { e.preventDefault(); run($("q").value, false); });
+$("copy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(lastText).then(function () { toast("Скопировано"); }); };
+$("share").onclick = function () { var u = location.origin + location.pathname + "?k=" + encodeURIComponent(kind) + "&q=" + encodeURIComponent($("q").value.trim()); if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Ссылка скопирована"); }); };
+$("clear").onclick = function () { $("res").hidden = true; $("out").textContent = ""; $("q").value = ""; lastText = ""; $("q").focus(); };
+var bot = "";
+if (bot) { $("bot").hidden = false; $("botlink").href = "https://t.me/" + bot; }
+
+/* ---- камера летит по плате, сцены перетекают одна в другую ---- */
+var STOPS = [ // p: прогресс прокрутки, x y: куда смотрим на плате, s: масштаб
+  {p: 0, x: 760, y: 500, s: .8}, {p: .16, x: 680, y: 420, s: 1.55}, {p: .34, x: 700, y: 720, s: 1.2},
+  {p: .52, x: 1260, y: 470, s: 1.5}, {p: .70, x: 1340, y: 795, s: 1.9}, {p: .86, x: 800, y: 500, s: .5}, {p: 1, x: 800, y: 500, s: .42}];
+var HOT = [[], ["cpu", "f1", "ram", "f5"], ["gpu", "f2"], ["ssd", "wifi", "f3", "f4"], ["bios"], []]; // что подсвечено в каждой сцене
+var STEPS = [].slice.call(document.querySelectorAll(".step")), CENTERS = [0, .17, .35, .53, .70];
+var mode = "laptop", heat = .1, state = "", FOCUS = {laptop: {x: 800, y: 500, s: .78}, cpu: {x: 680, y: 420, s: 1.5}, gpu: {x: 700, y: 720, s: 1.2}, bios: {x: 1340, y: 795, s: 1.9}}, F = {x: 800, y: 500, s: .78}, W = innerWidth, H = innerHeight, cur = 0, goal = 0, scene = -1, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ease(t) { return t * t * (3 - 2 * t); }
+function cam(p) {
+  var t2 = ease(Math.min(1, Math.max(0, (p - .78) / .1))), i = 0; while (i < STOPS.length - 2 && p > STOPS[i + 1].p) i++;
+  var a = STOPS[i], b = STOPS[i + 1], t = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p)))), B = Math.min(W / 1600, H / 1000) * 1.05;
+  var x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t, s = (a.s + (b.s - a.s) * t) * B * (W < 700 ? 1.25 : 1);
+  var tr = "translate(" + (W / 2 - x * s + (W < 700 ? 0 : W * (.12 + .12 * t2))).toFixed(1) + " " + (H / 2 - y * s - (W < 700 ? H * (.14 + .12 * t2) : 0)).toFixed(1) + ") scale(" + s.toFixed(4) + ")";
+  if (tr !== lastCam) { lastCam = tr; $("cam").setAttribute("transform", tr); }
+}
+var FANS = [], fAng = 0, fSpd = 25, lastT = 0, NS = "http://www.w3.org/2000/svg", HB = {cpu: .6, gpu: .3, laptop: .25, bios: .12};
+function fan(cx, cy) {
+  var g = document.createElementNS(NS, "g"), h = document.createElementNS(NS, "circle");
+  g.setAttribute("class", "fan"); g.dataset.c = cx + " " + cy; FANS.push(g);
+  for (var i = 0; i < 5; i++) { var e = document.createElementNS(NS, "ellipse"); e.setAttribute("cx", cx); e.setAttribute("cy", cy - 32); e.setAttribute("rx", 11); e.setAttribute("ry", 30); e.setAttribute("transform", "rotate(" + i * 72 + " " + cx + " " + cy + ")"); g.appendChild(e); }
+  h.setAttribute("cx", cx); h.setAttribute("cy", cy); h.setAttribute("r", 12); $("fans").appendChild(g); $("fans").appendChild(h);
+}
+fan(560, 720); fan(840, 720);
+function hotFor(k) { return {cpu: ["cpu", "f1", "ram", "f5"], gpu: ["gpu", "f2"], bios: ["bios"], laptop: ["cpu", "gpu", "ssd", "bios", "f1", "f2", "f3", "f4", "f5"]}[k]; }
+function applyMode() { $("world").setAttribute("class", "m-" + mode + (busy ? " busy" : "") + (state ? " " + state : "")); }
+function setState(s) { state = s; applyMode(); clearTimeout(setState.t); if (s) setState.t = setTimeout(function () { state = ""; applyMode(); }, 2600); }
+function spin(now) {
+  var dt = Math.min(.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
+  var tgt = reduce ? 0 : mode === "gpu" ? (busy ? 900 : 110) : (busy ? 300 : 25);
+  fSpd += (tgt - fSpd) * Math.min(1, dt * 4); fAng = (fAng + fSpd * dt) % 360;
+  for (var i = 0; i < FANS.length; i++) FANS[i].setAttribute("transform", "rotate(" + fAng.toFixed(1) + " " + FANS[i].dataset.c + ")");
+}
+var lastHeat = -1, lastCam = "";
+function thermal(df) {
+  var base = HB[mode] * (scene === 5 ? .6 : 1), t = busy ? Math.min(1, base + (scene === 5 ? .6 : .4)) : state === "done" ? .18 : base;
+  heat += (t - heat) * (reduce ? 1 : 1 - Math.pow(.97, df));
+  if (Math.abs(heat - lastHeat) < .002) return; lastHeat = heat;
+  $("die").style.fill = "rgb(" + Math.round(27 + 228 * heat) + "," + Math.round(32 + 43 * heat) + "," + Math.round(41 - 15 * heat) + ")";
+  $("gl").setAttribute("opacity", (heat * .6).toFixed(2)); $("tmp").textContent = Math.round(38 + heat * 58) + "°C";
+  $("tmp").style.fill = heat > .7 ? "var(--bad)" : heat > .4 ? "var(--acc)" : "#8d95a5";
+}
+function scenes(p) {
+  var sc = p < .09 ? 0 : p < .26 ? 1 : p < .44 ? 2 : p < .62 ? 3 : p < .8 ? 4 : 5;
+  if (sc !== scene) {
+    scene = sc; mode = ["laptop", "cpu", "gpu", "laptop", "bios", kind][sc]; applyMode();
+    document.querySelectorAll(".cp,.lb,.fl").forEach(function (e) { e.classList.remove("on"); });
+    (sc === 5 ? hotFor(kind) : HOT[sc]).forEach(function (id) { var g = $(id); if (!g) return; if (g.classList.contains("fl")) g.classList.add("on"); else g.querySelectorAll(".cp,.lb").forEach(function (e) { e.classList.add("on"); }); });
+    Array.prototype.forEach.call($("nav").querySelectorAll("button[data-i]"), function (b) { b.classList.toggle("on", +b.dataset.i === sc); });
+  }
+  STEPS.forEach(function (el, i) {
+    var d = Math.abs(p - CENTERS[i]), o = Math.max(0, 1 - d / .085);
+    el.style.opacity = o.toFixed(3); el.style.transform = "translateY(" + ((p - CENTERS[i]) * 220).toFixed(1) + "px)";
+  });
+  $("tool").classList.toggle("on", p > .83); $("hint").style.opacity = p < .03 ? 1 : 0; $("bar").style.width = (p * 100).toFixed(1) + "%";
+}
+function prog() { var m = document.documentElement.scrollHeight - H; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; }
+var lastTk = 0;
+function tick(now) { now = now || 0; var df = Math.min(3, Math.max(0, (now - lastTk) / 16.667)), kF = 1 - Math.pow(.94, df); lastTk = now; spin(now);  var T = FOCUS[kind]; F.x += (T.x - F.x) * kF; F.y += (T.y - F.y) * kF; F.s += (T.s - F.s) * kF; STOPS[5].x = STOPS[6].x = F.x; STOPS[5].y = STOPS[6].y = F.y; STOPS[5].s = STOPS[6].s = F.s; thermal(df); goal = prog(); cur += (goal - cur) * (reduce ? 1 : 1 - Math.pow(.86, df)); if (Math.abs(goal - cur) < .0004) cur = goal; cam(cur); scenes(cur); requestAnimationFrame(tick); }
+addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
+function go(p) { var m = document.documentElement.scrollHeight - H; scrollTo({top: m * p, behavior: reduce ? "auto" : "smooth"}); }
+[["Процессор", .17], ["Видеокарта", .35], ["Сеть и память", .53], ["BIOS", .70]].forEach(function (a, i) {
+  var b = document.createElement("button"); b.type = "button"; b.dataset.i = i + 1; b.className = "h"; b.textContent = a[0]; b.onclick = function () { go(a[1]); }; $("nav").appendChild(b);
+});
+var c = document.createElement("button"); c.type = "button"; c.className = "cta"; c.textContent = "Найти драйвер"; c.onclick = function () { go(1); }; $("nav").appendChild(c);
+var bot2 = "";
+setKind("laptop");
+(function () { var p = new URLSearchParams(location.search), k = p.get("k"), q = p.get("q"); if (k && KINDS[k]) setKind(k); if (q && q.length >= 3 && q.length <= 120) { $("q").value = q; setTimeout(function () { go(1); run(q, false); }, 300); } })();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
