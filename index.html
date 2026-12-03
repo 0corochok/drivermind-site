@@ -44,7 +44,7 @@ nav .cta:hover{background:#ff9140;color:#140a02}
 .hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s}
 .bar{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:6;width:0}
 #tool{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:70px 14px 14px;opacity:0;pointer-events:none;overflow:auto;transition:opacity .3s}
-#tool.on{opacity:1;pointer-events:auto}
+#tool.on{opacity:1}#tool.on .card{pointer-events:auto}
 .card{width:min(760px,100%);margin:auto;padding:22px;border-radius:22px;background:rgba(14,17,23,.9);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .card h3{font-size:clamp(26px,4.4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:0 0 6px}
 .card .sub{color:var(--muted);margin:0 0 16px}
@@ -72,6 +72,14 @@ input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122
 .vars button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e14}
 .vars button:hover{border-color:var(--acc)}
 .ft{margin-top:14px;color:var(--muted);font-size:12.5px}.ft a{color:var(--cool)}
+.stage{animation:fadein 2s ease-out both}@keyframes fadein{from{opacity:0}}
+.part{cursor:pointer;outline:none}.part.nolink{cursor:default}.part:hover .cp,.part:focus-visible .cp{stroke:var(--acc)}
+.busy .part.sel .cp{animation:bl .5s steps(2) infinite}@keyframes bl{50%{stroke:var(--acc);fill:#2a1d12}}
+#tip{position:fixed;z-index:8;pointer-events:none;padding:8px 11px;border-radius:10px;background:#1c212b;border:1px solid var(--line);font-size:13px;max-width:250px}
+#tip b{display:block}#tip span{color:var(--muted)}
+#log{position:fixed;right:16px;bottom:16px;z-index:3;width:min(300px,40vw);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#7f8aa0;pointer-events:none}
+#log div{animation:lg .4s}@keyframes lg{from{opacity:0;transform:translateY(6px)}}#log div:last-child{color:var(--paper)}
+@media (max-width:700px){#log{display:none}}
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);opacity:0;padding:9px 15px;border-radius:10px;background:#1c212b;border:1px solid var(--line);transition:.25s;pointer-events:none;z-index:9}.toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .fan ellipse{fill:#38425a}.fan+circle{fill:#2a3140}
@@ -98,7 +106,7 @@ input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122
   <g class="tr"><path d="M520 300H700V480M800 300H1080M1080 300V230H1300M520 560H300V760H470M700 640V820H1010M1180 560H1340V760M1180 440H1400"/></g>
   <g fill="none"><path id="f1" class="fl" d="M700 480V300H520"/><path id="f2" class="fl" d="M1010 640H700V820H470"/><path id="f3" class="fl" d="M1180 440H1400"/><path id="f4" class="fl" d="M1180 560H1340V760"/><path id="f5" class="fl" d="M1080 300H1300"/></g>
   <g id="cpu"><rect id="gl" x="470" y="210" width="420" height="420" fill="url(#hg)" opacity="0"/><rect class="cp" x="560" y="300" width="240" height="240" rx="14"/><rect x="560" y="300" width="240" height="240" rx="14" fill="url(#pins)" opacity=".5"/><rect id="die" class="cp" x="610" y="350" width="140" height="140" rx="8"/><text class="lb" x="640" y="418">CPU</text><text id="tmp" x="636" y="458" font-size="24" font-weight="700" fill="#8d95a5" font-family="system-ui">38°C</text></g>
-  <g id="gpu"><rect class="cp" x="360" y="620" width="680" height="200" rx="16"/><circle class="cp" cx="560" cy="720" r="68"/><circle class="cp" cx="840" cy="720" r="68"/><g id="fans"></g><text class="lb" x="384" y="654">GPU</text></g>
+  <g id="gpu"><rect class="cp" x="360" y="620" width="680" height="200" rx="16"/><circle class="cp" cx="560" cy="720" r="68"/><circle class="cp" cx="840" cy="720" r="68"/><g id="fans"></g><text class="lb" x="384" y="654">GPU</text><text id="rpm" class="lb" x="384" y="800">0 RPM</text></g>
   <g id="ram"><rect class="cp" x="880" y="240" width="260" height="34" rx="6"/><rect class="cp" x="880" y="290" width="260" height="34" rx="6"/><text class="lb" x="1160" y="272">RAM</text></g>
   <g id="ssd"><rect class="cp" x="1180" y="380" width="260" height="90" rx="10"/><rect class="cp" x="1200" y="396" width="60" height="58" rx="5"/><text class="lb" x="1284" y="432">SSD</text></g>
   <g id="wifi"><rect class="cp" x="1180" y="520" width="160" height="90" rx="10"/><text class="lb" x="1200" y="572">WI-FI</text></g>
@@ -123,6 +131,7 @@ input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122
   <div id="status"></div><div id="out"></div><div class="vars" id="vars"></div></div>
  <div class="ft">Первый запрос после простоя может идти до минуты: сервис бесплатный и «просыпается». Перед обновлением BIOS читай примечания к версии.<span id="bot" hidden> · <a id="botlink" href="#" rel="noopener">Telegram-бот</a></span></div>
 </div></div>
+<div id="log" aria-hidden="true"></div><div id="tip" hidden><b></b><span></span></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -159,7 +168,9 @@ function show(text) {
     else { out.appendChild(document.createTextNode(p.t)); }
   });
 }
+function say(t) { var l = $("log"), d = document.createElement("div"); d.textContent = "› " + t; l.appendChild(d); while (l.children.length > 5) l.removeChild(l.firstChild); }
 function setKind(k) {
+  document.querySelectorAll(".part.sel").forEach(function (e) { e.classList.remove("sel"); });
   kind = k; scene = -1; var cfg = KINDS[k];
   Array.prototype.forEach.call($("tabs").children, function (b) { b.setAttribute("aria-selected", b.dataset.k === k ? "true" : "false"); });
   $("q").placeholder = cfg.ph; $("hn").textContent = cfg.hint;
@@ -170,13 +181,13 @@ function run(query, picked) {
   if (busy) return;
   query = (query || "").trim();
   if (query.length < 3) { $("q").focus(); toast("Напиши модель точнее"); return; }
-  busy = true; applyMode(); $("go").disabled = true; $("res").hidden = false; $("rt").hidden = true; $("vars").textContent = ""; $("out").textContent = "";
+  busy = true; applyMode(); say("запрос: " + query); $("go").disabled = true; $("res").hidden = false; $("rt").hidden = true; $("vars").textContent = ""; $("out").textContent = "";
   $("status").className = ""; $("status").textContent = "Сканирую официальные сайты, подожди до минуты…";
   var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 115000);
   fetch(API + "/api/search", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({kind: kind, query: query, picked: !!picked}), signal: ctl.signal})
     .then(function (r) { return r.json().catch(function () { return {ok: false, text: "Сервер ответил неожиданно. Попробуй ещё раз."}; }); })
     .then(function (d) {
-      $("status").textContent = ""; setState(d.ok ? "done" : "err");
+      $("status").textContent = ""; setState(d.ok ? "done" : "err"); say(d.ok ? "готово: ответ получен" : "ошибка: " + String(d.text || "").slice(0, 50));
       if (!d.ok) { $("status").className = "err"; $("status").textContent = d.text || "Не получилось. Попробуй ещё раз."; }
       if (d.ok && d.text) { show(d.text); lastText = d.text; $("rt").hidden = false; }
       (d.variants || []).forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.textContent = v; b.onclick = function () { $("q").value = v; run(v, true); }; $("vars").appendChild(b); });
@@ -184,7 +195,7 @@ function run(query, picked) {
     .catch(function () { setState("err"); $("status").className = "err"; $("status").textContent = "Не дождался ответа. Сервис мог просыпаться, повтори запрос."; })
     .then(function () { clearTimeout(timer); busy = false; applyMode(); $("go").disabled = false; });
 }
-Object.keys(KINDS).forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.dataset.k = k; b.setAttribute("role", "tab"); b.textContent = KINDS[k].label; b.onclick = function () { setKind(k); }; $("tabs").appendChild(b); });
+Object.keys(KINDS).forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.dataset.k = k; b.setAttribute("role", "tab"); b.textContent = KINDS[k].label; b.onclick = function () { selPart = null; setKind(k); say("вкладка: " + KINDS[k].label); }; $("tabs").appendChild(b); });
 $("f").addEventListener("submit", function (e) { e.preventDefault(); run($("q").value, false); });
 $("copy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(lastText).then(function () { toast("Скопировано"); }); };
 $("share").onclick = function () { var u = location.origin + location.pathname + "?k=" + encodeURIComponent(kind) + "&q=" + encodeURIComponent($("q").value.trim()); if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Ссылка скопирована"); }); };
@@ -207,7 +218,7 @@ function cam(p) {
   var tr = "translate(" + (W / 2 - x * s + (W < 700 ? 0 : W * (.12 + .12 * t2))).toFixed(1) + " " + (H / 2 - y * s - (W < 700 ? H * (.14 + .12 * t2) : 0)).toFixed(1) + ") scale(" + s.toFixed(4) + ")";
   if (tr !== lastCam) { lastCam = tr; $("cam").setAttribute("transform", tr); }
 }
-var FANS = [], fAng = 0, fSpd = 25, lastT = 0, NS = "http://www.w3.org/2000/svg", HB = {cpu: .6, gpu: .3, laptop: .25, bios: .12};
+var selPart = null, FPART = {ssd: {x: 1310, y: 425, s: 1.7}, wifi: {x: 1260, y: 565, s: 1.9}}, lastRpm = -99, FANS = [], fAng = 0, fSpd = 25, lastT = 0, NS = "http://www.w3.org/2000/svg", HB = {cpu: .6, gpu: .3, laptop: .25, bios: .12, io: .12};
 function fan(cx, cy) {
   var g = document.createElementNS(NS, "g"), h = document.createElementNS(NS, "circle");
   g.setAttribute("class", "fan"); g.dataset.c = cx + " " + cy; FANS.push(g);
@@ -215,13 +226,14 @@ function fan(cx, cy) {
   h.setAttribute("cx", cx); h.setAttribute("cy", cy); h.setAttribute("r", 12); $("fans").appendChild(g); $("fans").appendChild(h);
 }
 fan(560, 720); fan(840, 720);
-function hotFor(k) { return {cpu: ["cpu", "f1", "ram", "f5"], gpu: ["gpu", "f2"], bios: ["bios"], laptop: ["cpu", "gpu", "ssd", "bios", "f1", "f2", "f3", "f4", "f5"]}[k]; }
+function hotFor(k) { if (selPart === "ssd") return ["ssd", "f3"]; if (selPart === "wifi") return ["wifi", "f4"]; return {cpu: ["cpu", "f1", "ram", "f5"], gpu: ["gpu", "f2"], bios: ["bios"], laptop: ["cpu", "gpu", "ssd", "bios", "f1", "f2", "f3", "f4", "f5"]}[k]; }
 function applyMode() { $("world").setAttribute("class", "m-" + mode + (busy ? " busy" : "") + (state ? " " + state : "")); }
 function setState(s) { state = s; applyMode(); clearTimeout(setState.t); if (s) setState.t = setTimeout(function () { state = ""; applyMode(); }, 2600); }
 function spin(now) {
   var dt = Math.min(.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
   var tgt = reduce ? 0 : mode === "gpu" ? (busy ? 900 : 110) : (busy ? 300 : 25);
   fSpd += (tgt - fSpd) * Math.min(1, dt * 4); fAng = (fAng + fSpd * dt) % 360;
+  var rpm = Math.round(fSpd / 6); if (Math.abs(rpm - lastRpm) > 8) { lastRpm = rpm; $("rpm").textContent = rpm + " RPM"; }
   for (var i = 0; i < FANS.length; i++) FANS[i].setAttribute("transform", "rotate(" + fAng.toFixed(1) + " " + FANS[i].dataset.c + ")");
 }
 var lastHeat = -1, lastCam = "";
@@ -236,7 +248,7 @@ function thermal(df) {
 function scenes(p) {
   var sc = p < .09 ? 0 : p < .26 ? 1 : p < .44 ? 2 : p < .62 ? 3 : p < .8 ? 4 : 5;
   if (sc !== scene) {
-    scene = sc; mode = ["laptop", "cpu", "gpu", "laptop", "bios", kind][sc]; applyMode();
+    scene = sc; mode = ["laptop", "cpu", "gpu", "laptop", "bios", (selPart ? "io" : kind)][sc]; applyMode();
     document.querySelectorAll(".cp,.lb,.fl").forEach(function (e) { e.classList.remove("on"); });
     (sc === 5 ? hotFor(kind) : HOT[sc]).forEach(function (id) { var g = $(id); if (!g) return; if (g.classList.contains("fl")) g.classList.add("on"); else g.querySelectorAll(".cp,.lb").forEach(function (e) { e.classList.add("on"); }); });
     Array.prototype.forEach.call($("nav").querySelectorAll("button[data-i]"), function (b) { b.classList.toggle("on", +b.dataset.i === sc); });
@@ -249,7 +261,7 @@ function scenes(p) {
 }
 function prog() { var m = document.documentElement.scrollHeight - H; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; }
 var lastTk = 0;
-function tick(now) { now = now || 0; var df = Math.min(3, Math.max(0, (now - lastTk) / 16.667)), kF = 1 - Math.pow(.94, df); lastTk = now; spin(now);  var T = FOCUS[kind]; F.x += (T.x - F.x) * kF; F.y += (T.y - F.y) * kF; F.s += (T.s - F.s) * kF; STOPS[5].x = STOPS[6].x = F.x; STOPS[5].y = STOPS[6].y = F.y; STOPS[5].s = STOPS[6].s = F.s; thermal(df); goal = prog(); cur += (goal - cur) * (reduce ? 1 : 1 - Math.pow(.86, df)); if (Math.abs(goal - cur) < .0004) cur = goal; cam(cur); scenes(cur); requestAnimationFrame(tick); }
+function tick(now) { now = now || 0; var df = Math.min(3, Math.max(0, (now - lastTk) / 16.667)), kF = 1 - Math.pow(.94, df); lastTk = now; spin(now);  var T = FPART[selPart] || FOCUS[kind]; F.x += (T.x - F.x) * kF; F.y += (T.y - F.y) * kF; F.s += (T.s - F.s) * kF; STOPS[5].x = STOPS[6].x = F.x; STOPS[5].y = STOPS[6].y = F.y; STOPS[5].s = STOPS[6].s = F.s; thermal(df); goal = prog(); cur += (goal - cur) * (reduce ? 1 : 1 - Math.pow(.86, df)); if (Math.abs(goal - cur) < .0004) cur = goal; cam(cur); scenes(cur); requestAnimationFrame(tick); }
 addEventListener("resize", function () { W = innerWidth; H = innerHeight; });
 function go(p) { var m = document.documentElement.scrollHeight - H; scrollTo({top: m * p, behavior: reduce ? "auto" : "smooth"}); }
 [["Процессор", .17], ["Видеокарта", .35], ["Сеть и память", .53], ["BIOS", .70]].forEach(function (a, i) {
@@ -258,7 +270,33 @@ function go(p) { var m = document.documentElement.scrollHeight - H; scrollTo({to
 var c = document.createElement("button"); c.type = "button"; c.className = "cta"; c.textContent = "Найти драйвер"; c.onclick = function () { go(1); }; $("nav").appendChild(c);
 var bot2 = "";
 setKind("laptop");
+var TIPS = {cpu: ["cpu", "Процессор", "Чипсет, графика, накопители"], gpu: ["gpu", "Видеокарта", "NVIDIA, AMD, Intel Arc"], bios: ["bios", "BIOS", "Прошивка по модели"],
+  ssd: ["cpu", "Накопитель", "Драйвер RST/NVMe, ищется в разделе «Процессор»"], wifi: ["cpu", "Wi-Fi и Bluetooth", "Ищется в разделе «Процессор»"], ram: [null, "Память", "Отдельный драйвер не нужен"]};
+Object.keys(TIPS).forEach(function (id) {
+  var g = $(id), t = TIPS[id];
+  g.classList.add("part"); if (!t[0]) g.classList.add("nolink");
+  g.setAttribute("tabindex", t[0] ? "0" : "-1"); g.setAttribute("role", "button"); g.setAttribute("aria-label", t[1] + ". " + t[2]);
+  function pick() {
+    if (!t[0]) { say(t[1] + ": " + t[2]); return; }
+    selPart = (id === "ssd" || id === "wifi") ? id : null; setKind(t[0]);
+    if (selPart) g.classList.add("sel");
+    say("выбрано: " + t[1]); if (cur < .83) go(1); else $("q").focus();
+  }
+  g.addEventListener("click", pick);
+  g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  g.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") say("навёл: " + t[1]); });
+  g.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var tip = $("tip"); tip.hidden = false; tip.firstChild.textContent = t[1]; tip.lastChild.textContent = t[2] + (t[0] ? " · нажми, чтобы искать" : "");
+    tip.style.left = Math.min(e.clientX + 16, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 16) + "px";
+  });
+  g.addEventListener("pointerleave", function () { $("tip").hidden = true; });
+});
+say("система готова");
 (function () { var p = new URLSearchParams(location.search), k = p.get("k"), q = p.get("q"); if (k && KINDS[k]) setKind(k); if (q && q.length >= 3 && q.length <= 120) { $("q").value = q; setTimeout(function () { go(1); run(q, false); }, 300); } })();
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!/[?&]q=/.test(location.search)) scrollTo(0, 0);
+cur = goal = prog(); lastT = performance.now();
 requestAnimationFrame(tick);
 </script>
 </body>
